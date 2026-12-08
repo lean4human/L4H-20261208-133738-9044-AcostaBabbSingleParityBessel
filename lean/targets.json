@@ -24,6 +24,30 @@
           "value": "此端点问题考察加权 L¹ 函数能否在单一奇偶的模态上实现任意趋零下界。作者在圆盘上级数发散的条件推导中使用了奇支，使配对项同号。"
         }
       },
+      "review": {
+        "boundary_cases": "Index 0 is an unused sentinel for j and may be assigned freely in a. The first retained odd mode with a required lower bound is 3. In the even branch, subtracting the first basis mode sets f₁=0 without affecting any coefficient of index at least 2.",
+        "correspondence": {
+          "conclusion": "One globally chosen parity attains the specified lower envelope on its indicated subsequence. The full sequence of normalized coefficients tends to zero.",
+          "correspondence": "Read the two explicit subclass displays with §3 Eq. (3.6), the ensuing parity calculation and §6 Proposition 6.1. They replace the all-mode lower bound inherited by a strictly literal reading, which would contradict either zero branch on positive input. Orthogonal removal of mode 1 justifies the even branch’s index normalization.",
+          "definitions": "J₀ and J₁ are the first-kind real Bessel functions. jₘ enumerates the positive J₀ zeros from one. The weighted coefficient integral and its normalization are preserved.",
+          "hypotheses": "An arbitrary nonnegative null sequence indexed from one. A real weighted L¹ profile is the existential witness.",
+          "reviewer": "site-review-woGl_f9fSKcaxicU1JjNgi_0E-duXSKNVkI7ULw5_74",
+          "scope": "Preprint Conjecture 3 at order zero and the square-root endpoint. Conjectures 1 and 2 in v1 have separate targets. Journal Conjecture 2 uses a changed even-branch scale, and Corollary 5.2 and Proposition 5.3 are conditional.",
+          "source_statement": "Ryan L. Acosta Babb, arXiv:2410.17681v1, §6, p. 19, Conjecture 3, with the shared function class and limit of Conjecture 2 and the coefficients defined on p. 3."
+        },
+        "dependencies": "Preprint pp. 3 and 6 for the coefficient definition and positive zeros, §3 pp. 9–10 for orthogonality, §6 pp. 19–20 for the endpoint and intended parity quantifiers, and journal §2 Eqs. (2.1)–(2.8) for analytic checks. The frozen target elaborates against the pinned Lean 4.35.0 Mathlib environment.",
+        "domains": "Real sequences and real profiles, positive coefficient and envelope indices, and the real interval [0,1] with weight x dx.",
+        "evidence": {
+          "audit_sha256": "8911ff3670242572057636a73eb6ff7730fff640cb95efd32fe46588687b35be",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6c4a480f47d192ea2bb2b5c9cb2466bbdc3e7f4af832c22cd2bc0be52bfd56a9"
+        },
+        "nonvacuity": "Positive null envelopes are allowed, J₀ has an increasing unbounded sequence of isolated positive zeros, and J₁ is nonzero there. The zero function realizes the zero envelope. The paper’s order comparisons concern real coefficients, so real profiles suffice by taking real parts if starting with complex-valued representatives.",
+        "preparer": "site-publication-a9ad2f486f09f3fe2b0204fcfdf68d54ab6ee204",
+        "reviewer": "site-review-woGl_f9fSKcaxicU1JjNgi_0E-duXSKNVkI7ULw5_74",
+        "source_sha256": "c0f4f5c912dde9182d155409ab4be553481eae3cb753f1735915dccad92d14c1",
+        "target_digest": "8fff03c3b4f35c798c1d12a22d71dd1732cda77ddfdeb51173a8dea6465cf7d8"
+      },
       "source": {
         "authors": [
           "Ryan L. Acosta Babb"
@@ -34,7 +58,7 @@
         "revision": "a9ad2f486f09f3fe2b0204fcfdf68d54ab6ee204",
         "sha256": "c0f4f5c912dde9182d155409ab4be553481eae3cb753f1735915dccad92d14c1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8fff03c3b4f35c798c1d12a22d71dd1732cda77ddfdeb51173a8dea6465cf7d8"
     }
   }
