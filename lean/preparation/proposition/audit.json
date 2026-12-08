@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The interval endpoints are as printed. The index-zero sentinel defines the recursive sequence and no coefficient constraint uses that index.",
+      "clause": "coefficient-definition",
+      "conclusion": "The integral equals the order-zero coefficient on preprint p. 3, following Eq. (1.3), by commutativity of real multiplication.",
+      "definitions": "The convergent integer-order power series define J₀ and J₁. The successive infima enumerate the positive J₀ zeros in increasing order. The denominator is J₁(jₘ)² and the real interval integral includes the radial factor x.",
+      "dependencies": "Preprint §2 Lemma 2.2 and Eq. (2.6), journal Eqs. (2.4) and (2.7), and Mathlib real series and interval integrals.",
+      "hypotheses": "The f in the target has x f(x) integrable on [0,1]. The bounded J₀ factor preserves integrability there.",
+      "nonvacuity": "Positive zeros exist without bound by Lemma 2.2 and the journal zero asymptotics. They are isolated by analyticity, and J₁(jₘ) is nonzero by the derivative identity and ODE uniqueness at positive arguments.",
+      "quantifiers": "The coefficient is assigned at each positive integer mode m of the same real function f.",
+      "scope_and_credit": "Acosta Babb’s order-zero normalization in arXiv:2410.17681v1, pp. 3 and 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any value at zero extends the original sequence. A finite prefix has no effect on the limit.",
+      "clause": "nonnegative-null-envelope",
+      "conclusion": "The retained parity has the prescribed lower envelope at every positive subsequence index.",
+      "definitions": "Tendsto atTop (𝓝 0) expresses ordinary convergence to zero.",
+      "dependencies": "The sequence and limit convention in preprint §6 Conjecture 2. The branch bounds are supplied by Conjecture 3.",
+      "hypotheses": "Each positive-index entry is nonnegative and the sequence tends to zero. Monotonicity and summability are unrestricted.",
+      "nonvacuity": "Both the zero sequence and strictly positive null sequences such as 1/(m+1) satisfy the input conditions.",
+      "quantifiers": "The universal real sequence precedes the existential f and the branch choice.",
+      "scope_and_credit": "Ryan L. Acosta Babb posed the single-parity endpoint question in the 23 October 2024 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint value at x=0 and the values outside [0,1] are immaterial. The artificial m=0 term is likewise immaterial to the limit.",
+      "clause": "weighted-function-and-limit",
+      "conclusion": "The subject is a weighted-integrable radial profile with nonnegative real coefficients and limit fₘ/√jₘ → 0.",
+      "definitions": "On [0,1], x is nonnegative and |x f(x)| = x |f(x)|. Multiplication and division by x off the null singleton at zero give the equivalent weighted L¹ convention, with an arbitrary extension outside the interval.",
+      "dependencies": "The integrability and normalization on preprint pp. 3 and 19, orthogonality used in §3, and Mathlib MeasureTheory.IntegrableOn.",
+      "hypotheses": "The weighted space and normalized limit come from preprint Conjecture 2. Nonnegativity follows from the branch bounds and their zero conditions, apart from the unrestricted first odd mode where it is stated explicitly.",
+      "nonvacuity": "The zero function is an admissible witness for the zero envelope. If an original odd-branch witness has negative f₁, subtracting its first mode leaves all other coefficients and the limit invariant.",
+      "quantifiers": "One real f depends on a and is shared by every coefficient and condition in the selected branch.",
+      "scope_and_credit": "The full all-mode lower envelope of the separate Conjecture 2 would conflict with discarded modes for positive input. In Conjecture 3 the explicit bounds supply its single-parity counterpart.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The alternative can depend on a. The first lower bound is at m=1 in either branch.",
+      "clause": "one-global-parity",
+      "conclusion": "At least one of the printed parity alternatives suffices. A zero envelope can admit both.",
+      "definitions": "The two arithmetic progressions 2m and 2m+1 select even and odd modes.",
+      "dependencies": "The “or with” between the two globally quantified displays of v1 Conjecture 3.",
+      "hypotheses": "The branch has the same common weighted profile and normalized limit; there is no arbitrary mode-by-mode selection.",
+      "nonvacuity": "Both branches contain infinitely many lower-bound indices; the zero input shows the disjunction need not be exclusive.",
+      "quantifiers": "The disjunction is outside the per-index universal quantifiers. The same choice holds for all positive indices for each input.",
+      "scope_and_credit": "The scope is precisely the pair of alternatives posed by Acosta Babb.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-index display leaves f₁ without a lower envelope. The shared nonnegativity condition may hold there after an orthogonal removal of the first mode.",
+      "clause": "odd-modes",
+      "conclusion": "The even coefficients vanish and the odd coefficients at indices 3, 5, … dominate the prescribed lower envelope.",
+      "definitions": "The scale √jₘ is indexed by the position in the subsequence; the coefficient has index 2m+1.",
+      "dependencies": "Preprint §6 Conjecture 3 and its use in Proposition 6.1, and the preceding §3 parity construction.",
+      "hypotheses": "This branch starts at positive m as in the paper’s one-based radial indexing.",
+      "nonvacuity": "At m=1 the statement requires f₂=0 and f₃≥√j₁ a₁ with j₁>0.",
+      "quantifiers": "For every positive m, both the even-mode zero and odd-mode lower bound hold in the odd branch.",
+      "scope_and_credit": "The odd bound is the same in the preprint and in journal Conjecture 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The literal display starts its odd zero condition at index 3. The first-mode projection handles index 1, and the frozen assumptions disclose the convention.",
+      "clause": "even-modes",
+      "conclusion": "All even modes meet the prescribed bound and the odd modes vanish, with the same normalized limit.",
+      "definitions": "The preprint’s scale is √jₘ at coefficient index 2m. The allowance k=0 is the first odd mode.",
+      "dependencies": "Preprint §3 Eq. (3.6) and its orthogonality calculation on pp. 9–10, and §6 Conjecture 3.",
+      "hypotheses": "Subtracting f₁ J₀(j₁x) from a witness to the printed positive-index condition gives an equally integrable function. Fourier–Bessel orthogonality leaves fₘ unchanged for m≥2 and sets f₁=0.",
+      "nonvacuity": "The first lower-bound condition is f₂≥√j₁ a₁. The first-mode projection has coefficient 1 on that mode’s normalized basis function.",
+      "quantifiers": "Every positive even index has its lower bound, and every positive odd index has a zero coefficient in the even branch.",
+      "scope_and_credit": "Journal Conjecture 2, p. 13, uses √j₂ₘ in this branch. The frozen target fixes the arXiv v1 display.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6c4a480f47d192ea2bb2b5c9cb2466bbdc3e7f4af832c22cd2bc0be52bfd56a9",
+  "repository": "lean4human/L4H-20261208-133738-9044-AcostaBabbSingleParityBessel",
+  "reviewer_operation": "site-review-woGl_f9fSKcaxicU1JjNgi_0E-duXSKNVkI7ULw5_74",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both frozen formulations preserve the weighted function space, the order-zero normalization, the positive-index null input, the normalized output limit and the global parity choice of arXiv:2410.17681v1 Conjecture 3 in its displayed subsequence sense. The second branch uses the preprint’s jₘ rather than the journal’s j₂ₘ. Subtracting the first mode gives the equivalent first-mode normalization, and the discarded finite term cannot change the limit. The source phrase referring to Conjecture 2 would give a contradiction if its all-mode lower bound were carried over on discarded modes with the same positive input. The two explicit Conjecture 3 displays, the subcritical parity construction and the application in Proposition 6.1 resolve this in favor of the retained-subsequence interpretation. The frozen file and the publication copy have the same SHA-256 and independently elaborate. The fixed TrureTuring result decides only the finite-kernel conjecture. The accompanying written counterexample takes aₘ=1/log(m+1), uses uniform boundedness of the Fourier–Bessel partial sums of 1, and contradicts the resulting bounded pairing by parity-specific same-sign harmonic comparison. It covers both retained parities and also works with the journal’s even scale. Lean checks the sequence and the distinct literal-inheritance contradiction. The uniform partial-sum bound, Bessel asymptotics and weighted pairing remain to be formalized for the frozen proposition.",
+  "source_digest": "c0f4f5c912dde9182d155409ab4be553481eae3cb753f1735915dccad92d14c1",
+  "target_id": "proposition"
+}

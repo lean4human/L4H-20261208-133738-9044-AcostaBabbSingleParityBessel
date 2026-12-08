@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "f_m=\\frac{2}{J_1(j_m)^2}\\int_0^1 f(x)J_0(j_mx)\\,x\\,dx\\qquad(m\\geq1).",
+      "id": "coefficient-definition",
+      "lean_fragment": "noncomputable def acostaBabbCoeff (f : ℝ → ℝ) (m : ℕ) : ℝ :=\n  (2 / acostaBabbJ1 (acostaBabbZero m) ^ 2) *\n    (∫ x in (0 : ℝ)..1, (x * f x) * acostaBabbJ0 (acostaBabbZero m * x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative sequence $a_m\\to0$ indexed by $m\\geq1$",
+      "id": "nonnegative-null-envelope",
+      "lean_fragment": "∀ a : ℕ → ℝ, (∀ m : ℕ, 0 < m → 0 ≤ a m) → Tendsto a atTop (𝓝 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a real function $f\\in L^1([0,1],x\\,dx)$ whose order-zero Bessel–Fourier coefficients are nonnegative and satisfy $f_m/\\sqrt{j_m}\\to 0$",
+      "id": "weighted-function-and-limit",
+      "lean_fragment": "∃ f : ℝ → ℝ,\n      IntegrableOn (fun x => x * f x) (Icc 0 1) ∧\n      (∀ m : ℕ, 0 < m → 0 ≤ acostaBabbCoeff f m) ∧\n      Tendsto (fun m => acostaBabbCoeff f m / Real.sqrt (acostaBabbZero m)) atTop (𝓝 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with one of the following two choices holding throughout?",
+      "id": "one-global-parity",
+      "lean_fragment": "0 < m →\n          acostaBabbCoeff f (2 * m) = 0 ∧\n          Real.sqrt (acostaBabbZero m) * a m ≤ acostaBabbCoeff f (2 * m + 1)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f_{2m}=0,\\qquad f_{2m+1}\\geq \\sqrt{j_m}\\,a_m\\qquad(m\\geq 1).",
+      "id": "odd-modes",
+      "lean_fragment": "((∀ m : ℕ, 0 < m →\n          acostaBabbCoeff f (2 * m) = 0 ∧\n          Real.sqrt (acostaBabbZero m) * a m ≤ acostaBabbCoeff f (2 * m + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f_{2m}\\geq \\sqrt{j_m}\\,a_m\\qquad(m\\geq 1),\\qquad f_{2k+1}=0\\qquad(k\\geq 0).",
+      "id": "even-modes",
+      "lean_fragment": "((∀ k : ℕ, acostaBabbCoeff f (2 * k + 1) = 0) ∧\n        (∀ m : ℕ, 0 < m →\n          Real.sqrt (acostaBabbZero m) * a m ≤ acostaBabbCoeff f (2 * m))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a9ad2f486f09f3fe2b0204fcfdf68d54ab6ee204",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture allows either one globally supported parity for each input. Its displayed lower bounds follow the retained subsequence indexing and retain the normalized coefficient limit of the endpoint problem.",
+      "credit": "Ryan L. Acosta Babb proposed Conjecture 3 in arXiv:2410.17681v1 in 2024 and restated it as journal Conjecture 2. The TrureTuring declaration and the independent Principia Math in Progress and MJ Kang evidence concern the separate kernel conjecture. The implementation supplied the written endpoint counterexample using the author’s journal asymptotics.",
+      "motivation": "The order-zero endpoint tests whether a prescribed null lower envelope can be realized by a weighted-integrable profile with just one parity of radial modes. Acosta Babb used this proposed specialization for a conditional divergence argument on the disc.",
+      "statement": "For every nonnegative sequence $a_m\\to0$ indexed by $m\\geq1$, does there exist a real function $f\\in L^1([0,1],x\\,dx)$ whose order-zero Bessel–Fourier coefficients are nonnegative and satisfy $f_m/\\sqrt{j_m}\\to 0$, with one of the following two choices holding throughout?\n\nOdd modes only:\n\n$$\nf_{2m}=0,\\qquad f_{2m+1}\\geq \\sqrt{j_m}\\,a_m\\qquad(m\\geq 1).\n$$\n\nEven modes only:\n\n$$\nf_{2m}\\geq \\sqrt{j_m}\\,a_m\\qquad(m\\geq 1),\\qquad f_{2k+1}=0\\qquad(k\\geq 0).\n$$",
+      "title": "Acosta Babb’s Conjecture 3 on Single-Parity Bessel–Fourier Coefficients"
+    },
+    "zh": {
+      "contribution": "每个输入允许全局选取奇支或偶支。原文的逐项下界按保留子序列编号，并继承端点问题的归一化系数极限。",
+      "credit": "Ryan L. Acosta Babb 于 2024 年在 arXiv:2410.17681v1 提出猜想 3，期刊版改列为猜想 2。TrureTuring、Principia Math in Progress 和 MJ Kang 的反例解决独立的核非负性猜想。本次实现利用作者期刊版的渐近式给出本端点问题的书面反例。",
+      "motivation": "原文考察加权可积的径向函数能否只使用一种奇偶的模态来实现任意趋零下界，并将这个端点猜想用于圆盘上级数发散的条件推导。",
+      "statement": "对每个以 $m\\geq1$ 编号的非负零序列 $a_m\\to0$，是否存在实函数 $f\\in L^1([0,1],x\\,dx)$，使其零阶傅里叶–贝塞尔系数均非负、满足 $f_m/\\sqrt{j_m}\\to 0$，并且下列两支中至少一支对所有所示指标成立？\n\n仅保留奇数模。\n\n$$\nf_{2m}=0,\\qquad f_{2m+1}\\geq \\sqrt{j_m}\\,a_m\\qquad(m\\geq 1).\n$$\n\n仅保留偶数模。\n\n$$\nf_{2m}\\geq \\sqrt{j_m}\\,a_m\\qquad(m\\geq 1),\\qquad f_{2k+1}=0\\qquad(k\\geq 0).\n$$",
+      "title": "Acosta Babb 猜想 3：仅含单一奇偶性的傅里叶–贝塞尔系数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-133738-9044-AcostaBabbSingleParityBessel",
+  "review_scope": {
+    "boundary_cases": "Index 0 is an unused sentinel for j and may be assigned freely in a. The first retained odd mode with a required lower bound is 3. In the even branch, subtracting the first basis mode sets f₁=0 without affecting any coefficient of index at least 2.",
+    "correspondence": {
+      "conclusion": "One globally chosen parity attains the specified lower envelope on its indicated subsequence. The full sequence of normalized coefficients tends to zero.",
+      "correspondence": "Read the two explicit subclass displays with §3 Eq. (3.6), the ensuing parity calculation and §6 Proposition 6.1. They replace the all-mode lower bound inherited by a strictly literal reading, which would contradict either zero branch on positive input. Orthogonal removal of mode 1 justifies the even branch’s index normalization.",
+      "definitions": "J₀ and J₁ are the first-kind real Bessel functions. jₘ enumerates the positive J₀ zeros from one. The weighted coefficient integral and its normalization are preserved.",
+      "hypotheses": "An arbitrary nonnegative null sequence indexed from one. A real weighted L¹ profile is the existential witness.",
+      "reviewer": "site-review-woGl_f9fSKcaxicU1JjNgi_0E-duXSKNVkI7ULw5_74",
+      "scope": "Preprint Conjecture 3 at order zero and the square-root endpoint. Conjectures 1 and 2 in v1 have separate targets. Journal Conjecture 2 uses a changed even-branch scale, and Corollary 5.2 and Proposition 5.3 are conditional.",
+      "source_statement": "Ryan L. Acosta Babb, arXiv:2410.17681v1, §6, p. 19, Conjecture 3, with the shared function class and limit of Conjecture 2 and the coefficients defined on p. 3."
+    },
+    "dependencies": "Preprint pp. 3 and 6 for the coefficient definition and positive zeros, §3 pp. 9–10 for orthogonality, §6 pp. 19–20 for the endpoint and intended parity quantifiers, and journal §2 Eqs. (2.1)–(2.8) for analytic checks. The frozen target elaborates against the pinned Lean 4.35.0 Mathlib environment.",
+    "domains": "Real sequences and real profiles, positive coefficient and envelope indices, and the real interval [0,1] with weight x dx.",
+    "nonvacuity": "Positive null envelopes are allowed, J₀ has an increasing unbounded sequence of isolated positive zeros, and J₁ is nonzero there. The zero function realizes the zero envelope. The paper’s order comparisons concern real coefficients, so real profiles suffice by taking real parts if starting with complex-valued representatives.",
+    "preparer": "site-publication-a9ad2f486f09f3fe2b0204fcfdf68d54ab6ee204",
+    "reviewer": "site-review-woGl_f9fSKcaxicU1JjNgi_0E-duXSKNVkI7ULw5_74",
+    "source_sha256": "c0f4f5c912dde9182d155409ab4be553481eae3cb753f1735915dccad92d14c1",
+    "target_digest": "8fff03c3b4f35c798c1d12a22d71dd1732cda77ddfdeb51173a8dea6465cf7d8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ryan L. Acosta Babb"
+    ],
+    "locator": "arXiv:2410.17681v1, §6, p. 19, Conjecture 3 with Conjecture 2. Journal version, p. 13, Conjecture 2 with Corollary 5.2.",
+    "path": "README.md",
+    "prior_credit": "Ryan L. Acosta Babb posed the endpoint question in 2024 and supplied the subcritical construction in Theorem 3.4 and its proof. The preprint and the journal version state the single-parity endpoint assertion as a conjecture. The TrureTuring refutation, and the independent counterexamples by Principia Math in Progress and MJ Kang documented in its dossier, concern the preprint’s Conjecture 1 on kernel positivity. This implementation supplies a separate written refutation of both single-parity branches using Acosta Babb’s journal asymptotics and a uniform bound on the Fourier–Bessel partial sums of the constant function. Its full analytic argument awaits Lean formalization.",
+    "revision": "a9ad2f486f09f3fe2b0204fcfdf68d54ab6ee204",
+    "sha256": "c0f4f5c912dde9182d155409ab4be553481eae3cb753f1735915dccad92d14c1"
+  },
+  "source_digest": "c0f4f5c912dde9182d155409ab4be553481eae3cb753f1735915dccad92d14c1",
+  "sources": {
+    "README.md": {
+      "sha256": "c0f4f5c912dde9182d155409ab4be553481eae3cb753f1735915dccad92d14c1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Sqrt\nimport Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic\n\nopen Filter MeasureTheory Set Topology\n\n/-- Bessel function of the first kind of order zero. -/\nnoncomputable def acostaBabbJ0 (x : ℝ) : ℝ :=\n  ∑' k : ℕ, (-(x ^ 2) / 4) ^ k / (k.factorial : ℝ) ^ 2\n\n/-- Bessel function of the first kind of order one. -/\nnoncomputable def acostaBabbJ1 (x : ℝ) : ℝ :=\n  x / 2 * ∑' k : ℕ, (-(x ^ 2) / 4) ^ k /\n    ((k.factorial : ℝ) * ((k + 1).factorial : ℝ))\n\n/-- Positive zeros of J₀ in increasing order, indexed from one. -/\nnoncomputable def acostaBabbZero : ℕ → ℝ\n  | 0 => 0\n  | 1 => sInf {x : ℝ | 0 < x ∧ acostaBabbJ0 x = 0}\n  | n + 2 => sInf {x : ℝ | 0 < x ∧ acostaBabbZero (n + 1) < x ∧ acostaBabbJ0 x = 0}\n\n/-- Order-zero Bessel–Fourier coefficient, used at positive indices. -/\nnoncomputable def acostaBabbCoeff (f : ℝ → ℝ) (m : ℕ) : ℝ :=\n  (2 / acostaBabbJ1 (acostaBabbZero m) ^ 2) *\n    (∫ x in (0 : ℝ)..1, (x * f x) * acostaBabbJ0 (acostaBabbZero m * x))\n\n/-- Acosta Babb, arXiv:2410.17681v1, §6, Conjecture 3.\nThe lower envelope is indexed by the retained subsequence. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℕ → ℝ, (∀ m : ℕ, 0 < m → 0 ≤ a m) → Tendsto a atTop (𝓝 0) →\n    ∃ f : ℝ → ℝ,\n      IntegrableOn (fun x => x * f x) (Icc 0 1) ∧\n      (∀ m : ℕ, 0 < m → 0 ≤ acostaBabbCoeff f m) ∧\n      Tendsto (fun m => acostaBabbCoeff f m / Real.sqrt (acostaBabbZero m)) atTop (𝓝 0) ∧\n      ((∀ m : ℕ, 0 < m →\n          acostaBabbCoeff f (2 * m) = 0 ∧\n          Real.sqrt (acostaBabbZero m) * a m ≤ acostaBabbCoeff f (2 * m + 1)) ∨\n       ((∀ k : ℕ, acostaBabbCoeff f (2 * k + 1) = 0) ∧\n        (∀ m : ℕ, 0 < m →\n          Real.sqrt (acostaBabbZero m) * a m ≤ acostaBabbCoeff f (2 * m))))\n",
+    "state": "preparing",
+    "target_digest": "8fff03c3b4f35c798c1d12a22d71dd1732cda77ddfdeb51173a8dea6465cf7d8"
+  },
+  "target_id": "proposition"
+}
