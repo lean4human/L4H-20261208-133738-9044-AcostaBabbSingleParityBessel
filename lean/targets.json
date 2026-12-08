@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-133738-9044-AcostaBabbSingleParityBessel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative sequence $a_m\\to0$ indexed by $m\\geq1$, does there exist a real function $f\\in L^1([0,1],x\\,dx)$ whose order-zero Bessel–Fourier coefficients are nonnegative and satisfy $f_m/\\sqrt{j_m}\\to 0$, with one of the following two choices holding throughout?\n\nOdd modes only:\n\n$$\nf_{2m}=0,\\qquad f_{2m+1}\\geq \\sqrt{j_m}\\,a_m\\qquad(m\\geq 1).\n$$\n\nEven modes only:\n\n$$\nf_{2m}\\geq \\sqrt{j_m}\\,a_m\\qquad(m\\geq 1),\\qquad f_{2k+1}=0\\qquad(k\\geq 0).\n$$",
+          "title": "Acosta Babb’s Conjecture 3 on Single-Parity Bessel–Fourier Coefficients",
+          "value": "The endpoint question asks whether an arbitrary null lower envelope can be realized on just one parity of modes in weighted L¹. The author used the proposed odd specialization to obtain same-sign terms in a conditional argument for divergence on the disc."
+        },
+        "zh": {
+          "statement": "对每个以 $m\\geq1$ 编号的非负零序列 $a_m\\to0$，是否存在实函数 $f\\in L^1([0,1],x\\,dx)$，使其零阶傅里叶–贝塞尔系数均非负、满足 $f_m/\\sqrt{j_m}\\to 0$，并且下列两支中至少一支对所有所示指标成立？\n\n仅保留奇数模。\n\n$$\nf_{2m}=0,\\qquad f_{2m+1}\\geq \\sqrt{j_m}\\,a_m\\qquad(m\\geq 1).\n$$\n\n仅保留偶数模。\n\n$$\nf_{2m}\\geq \\sqrt{j_m}\\,a_m\\qquad(m\\geq 1),\\qquad f_{2k+1}=0\\qquad(k\\geq 0).\n$$",
+          "title": "Acosta Babb 猜想 3：仅含单一奇偶性的傅里叶–贝塞尔系数",
+          "value": "此端点问题考察加权 L¹ 函数能否在单一奇偶的模态上实现任意趋零下界。作者在圆盘上级数发散的条件推导中使用了奇支，使配对项同号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ryan L. Acosta Babb"
+        ],
+        "locator": "arXiv:2410.17681v1, §6, p. 19, Conjecture 3 with Conjecture 2. Journal version, p. 13, Conjecture 2 with Corollary 5.2.",
+        "path": "README.md",
+        "prior_credit": "Ryan L. Acosta Babb posed the endpoint question in 2024 and supplied the subcritical construction in Theorem 3.4 and its proof. The preprint and the journal version state the single-parity endpoint assertion as a conjecture. The TrureTuring refutation, and the independent counterexamples by Principia Math in Progress and MJ Kang documented in its dossier, concern the preprint’s Conjecture 1 on kernel positivity. This implementation supplies a separate written refutation of both single-parity branches using Acosta Babb’s journal asymptotics and a uniform bound on the Fourier–Bessel partial sums of the constant function. Its full analytic argument awaits Lean formalization.",
+        "revision": "a9ad2f486f09f3fe2b0204fcfdf68d54ab6ee204",
+        "sha256": "c0f4f5c912dde9182d155409ab4be553481eae3cb753f1735915dccad92d14c1"
+      },
+      "state": "preparing",
+      "target_digest": "8fff03c3b4f35c798c1d12a22d71dd1732cda77ddfdeb51173a8dea6465cf7d8"
+    }
+  }
 }
